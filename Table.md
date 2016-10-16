@@ -129,4 +129,4 @@ _processRow(data){
 `deleteRow` would populate an element with a `data-name="deleteRow"` attribute in a  `<td>` in your table's template.
 
 
-How about more? Take a look at `Table`'s beautiful child, [DataTable](../wiki/DataTable) - a table that can rebuild itself without wiping the DOM, meaning no page popping or jumping.
+How about more? Take a look at `Table`'s beautiful child, [RenderTable](../wiki/RenderTable) - a table that can rebuild itself without wiping the DOM, meaning no page popping or jumping.
