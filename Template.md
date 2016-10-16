@@ -1,8 +1,8 @@
 #Template It
 
-You need to create HTML on-the-fly for your dynamic web application, such as a user in a list of online users. How do you do it?  Using classes and ES6, `voli-api`'s `Template` class makes this easy:
+You need to create HTML on-the-fly for your dynamic web application, such as a user in a list of online users. How do you do it?  Using classes and ES6, `Template` makes this easy:
 
-Declare a new class called `User` that extends the `Template` class. This is a powerful class at the heart of all DOM related classes. `voli-api` wants you to extend classes and override methods.
+Declare a new class called `User` that extends the `Template` class. This is a powerful class at the heart of all DOM related classes. `Template` wants you to extend classes and override methods.
 
 ```js
 class User extends Template {
@@ -43,7 +43,7 @@ var user = new User()
    .fadeIn();
 ```
 
-How about populating the data? You can write your own methods, as seen above, or use the `voli-api`'s convenient `jQuery` extension, `$.fn.populate` and `$.fn.populateChildren`, found in the [$Util](https://github.com/Voliware/voli-api/wiki/Util) class. 
+How about populating the data? You can write your own methods, as seen above, or use the `$Util`'s convenient `jQuery` extension, `$.fn.populate` and `$.fn.populateChildren`, found in the [$Util](https://github.com/Voliware/voli-api/wiki/Util) class. 
 
 ```js
 var userData = {
