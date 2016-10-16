@@ -43,7 +43,7 @@ var user = new User()
    .fadeIn();
 ```
 
-How about populating the data? You can write your own methods, as seen above, or use the included `$Util`'s convenient `jQuery` extension, `$.fn.populate` and `$.fn.populateChildren`, found in the [$Util](https://github.com/Voliware/WebUtil/wiki/Util) class. 
+How about populating the data? You can write your own methods, as seen above, or use the included `$Util`'s convenient `jQuery` extension, `$.fn.populate` and `$.fn.populateChildren`, found in the [$Util](https://github.com/Voliware/WebUtil/wiki/$Util) class. 
 
 ```js
 var userData = {
@@ -119,7 +119,7 @@ Bask in your glorious hard work
 Here are some premade `Template`s for you to use out-of-the-box. 
 
 1. [Table](https://github.com/Voliware/Template/wiki/Table)
-2. [RenderTable](https://github.com/Voliware/Template/wiki/DataTable)
+2. [RenderTable](https://github.com/Voliware/Template/wiki/RenderTable)
 3. [Form](https://github.com/Voliware/Template/wiki/Form)
 4. [Wizard](https://github.com/Voliware/Template/wiki/Wizard)
 5. [Feedback](https://github.com/Voliware/Template/wiki/Feedback)
