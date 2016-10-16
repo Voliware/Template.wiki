@@ -43,7 +43,7 @@ var user = new User()
    .fadeIn();
 ```
 
-How about populating the data? You can write your own methods, as seen above, or use the `$Util`'s convenient `jQuery` extension, `$.fn.populate` and `$.fn.populateChildren`, found in the [$Util](https://github.com/Voliware/voli-api/wiki/Util) class. 
+How about populating the data? You can write your own methods, as seen above, or use the included `$Util`'s convenient `jQuery` extension, `$.fn.populate` and `$.fn.populateChildren`, found in the [$Util](https://github.com/Voliware/WebUtil/wiki/Util) class. 
 
 ```js
 var userData = {
@@ -116,12 +116,11 @@ Bask in your glorious hard work
 ```
 
 #Premade Templates
-The `voli-api` provides some premade `Templates` for you to use out-of-the-box. 
+Here are some premade `Template`s for you to use out-of-the-box. 
 
-1. [Table](https://github.com/Voliware/voli-api/wiki/Table)
-2. [DataTable](https://github.com/Voliware/voli-api/wiki/DataTable)
-3. [Form](https://github.com/Voliware/voli-api/wiki/Form)
-4. [Wizard](https://github.com/Voliware/voli-api/wiki/Wizard)
-5. [Feedback](https://github.com/Voliware/voli-api/wiki/Feedback)
-
-The [Bootstrap library](https://github.com/Voliware/voli-api/wiki/Bootstrap) provides premade `Bootstrap` `Templates` as well
+1. [Table](https://github.com/Voliware/Template/wiki/Table)
+2. [RenderTable](https://github.com/Voliware/Template/wiki/DataTable)
+3. [Form](https://github.com/Voliware/Template/wiki/Form)
+4. [Wizard](https://github.com/Voliware/Template/wiki/Wizard)
+5. [Feedback](https://github.com/Voliware/Template/wiki/Feedback)
+6. [Bootstrap](https://github.com/Voliware/Template/wiki/Bootstrap)
