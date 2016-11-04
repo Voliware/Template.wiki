@@ -61,7 +61,7 @@ Let's imagine you wrote the table template in your actual HTML file. You can now
     </tbody>
 </table>
 ```
-`Table` will take your HTML template, seek out the pieces it needs, and template your table so it can then build it. Note the `data-name` attributes. `$Util`'s `$.fn.populate()` will only populate HTML elements with `name` or `data-name` attributes.
+`Table` will take your HTML template, seek out the pieces it needs, and template your table so it can then build it. Note the `data-name` attributes. `Table`'s `build` method populates rows by using Util`'s `$.fn.populate()`, which will only populate HTML elements with `name` or `data-name` attributes.
 
 ```js
 var data = {
