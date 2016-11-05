@@ -1,11 +1,9 @@
 # May as well call it MagicTable
 We've seen how easy it is to template and generate tables using [Table](../wiki/Table). `RenderTable` does everything `Table` does, but when it re-builds `<table>`s with fresh data, it doesn't `empty` the `<tbody>`. This means that users staring at a table that updates itself every 5 seconds won't have their page jumping around. It also means that interactive elements, like a `bootstrap switch`, or a basic `<button>`, won't show elasticity or seem to be broken during DOM redraws. 
 
-Unfortunately, this wiki won't allow any JS, so the proof is in the code. But this is how you set up a `RenderTable`.
-
 Here is our template, sitting in an HTML file
 ```html
-<table class="table" id="nukesTableTemplate">
+<table class="table template" id="nukesTableTemplate">
     <thead>
         <tr>
             <th>Name</th>
@@ -37,7 +35,7 @@ var data = {
     }
 };
 ```
-Our construction code is the same as `Table`, with one additional option: `identifier`. In order for `RenderTable` to manage data and its table - that is, update, add, and remove old rows - it needs to track each object by some reference. In this case, we are telling `RenderTable` to track each row object by its `name` attribute. 
+Our construction code is the same as `Table`, with one additional option: `identifier`. In order for `RenderTable` to manage data and its table - that is, update, add, and remove old rows - it needs to track each object by some reference. In this case, we are telling `RenderTable` to track each incoming and saved data objects by their `name` attribute. 
 
 ```js
 var table = new RenderTable({
@@ -90,7 +88,7 @@ var data = {
 };
 ```
 
-The first entry is gone, and someone launched the Tsar Bomba! Quick, update the table!
+The first object `Little Boy` is gone, `B-61` is new, and someone launched the `Tsar Bomba`! Quick, update the table!
 
 <table class="table">
 <thead>
@@ -122,7 +120,7 @@ Why is that? As an analogy, when we turn on a light switch in our home, and ther
 Here is our new template, where the LAUNCH button will only be updated the first time.
 
 ```html
-<table class="table" id="nukesTableTemplate">
+<table class="table template" id="nukesTableTemplate">
     <thead>
         <tr>
             <th>Name</th>
