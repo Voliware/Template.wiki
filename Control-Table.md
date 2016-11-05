@@ -84,3 +84,72 @@ _createUpdateButton(data){
      });
 }
 ```
+
+# Please, Sir, May I Have Some More?
+Your table may need more buttons to add more row-based functionality. When this is the case, extend `ControlTable` and add some options and methods. For example, to add a report button:
+
+```js
+class ReportTable extends ControlTable {
+     
+    constructor(options){
+         var defaults = {
+             // can get rid of the delete button 
+             deleteButton : false,
+             reportButton : true
+         }
+         // check out the $Util wiki for this explination
+         super($Util.opts(defaults, options));
+     }
+ 
+     // add the button to incoming data
+     // as if it was part of the data
+     _processRow(data){
+        this._addReportButton(data);
+     }
+
+    // this follows the same approach as the other buttons
+    _addReportButton(data){
+        data.reportButton = this._createReportButton(data);
+    }
+
+    _createReportButton(data){
+        return $('<button type="button">REPORT!</button>')
+               .click(function(){
+                    Server.report(data);
+               });
+    }
+}
+```
+
+Use:
+
+```js
+var reportTable = new ReportTable({
+    template : $('#reportTableTemplate'),
+    identifier : 'reportId'
+})
+.build(data);
+```
+
+<table class="table">
+<thead>
+    <tr>
+        <th>Document</th>
+        <th>Words</th>
+        <th>Grade</th>
+        <th></th>
+        <th></th>
+        <th></th>
+    </tr>
+</thead>
+<tbody>
+<tr>
+        <td>Github Wiki</td>
+        <td>5,245</td>
+        <td>A++</td>
+        <td><a href="#">View</a></td>
+        <td><a href="#">Update</a></td>
+        <td><a href="#">REPORT!</a></td>
+    </tr>
+</tbody>
+</table>
