@@ -1,5 +1,5 @@
 # Table was Template's First Crush
-The most basic class that extends the `Template` class is probably the one that proves its worth. Any time you need to show tabular data, you just need two things: an HTML `<table>`, and some data... and a function that turns that data into table `<tr>`s.. and a function that updates those rows and `<td>`s... and a function that wipes or rebuilds the table... and.. you see where this is going.
+The most basic class that extends the `Template` class is probably the one that proves its value. Any time you need to show tabular data, you just need two things: an HTML `<table>`, and some data... and a function that turns that data into table `<tr>`s.. and a function that updates those rows and `<td>`s... and a function that wipes or rebuilds the table... and.. you see where this is going.
 
 Just do this:
 
@@ -37,12 +37,14 @@ var myTable = new Table({
     </tr></tbody>
 </table>
 
-Too easy, right? Although we only made a basic table out of data that happened to be ordered the way we want (an object or an array containing arrays of data). What if the data comes out of order, in an object? All you need is to provide a template in the form of `jQuery` or a string and include `name` or `data-name` attributes in the HTML.
+## That was Easy
+
+Okay, we made a basic table, but only because it had data that was ordered the way we want (an object - or an array - containing arrays of data). What if the data comes out of order, in an object? All you need is to provide a template in the form of `jQuery` or a string and include `name` or `data-name` attributes in the HTML.
 
 Let's imagine you wrote the table template in your actual HTML file. You can now easily template it and use it to create tables.
 
 ```html
-<table class="table" id="hoursTableTemplate">
+<table class="table template" id="hoursTableTemplate">
     <thead>
         <tr>
             <th>Developer</th>
@@ -126,7 +128,6 @@ _processRow(data){
 	return data;
 }
 ```
-`deleteRow` would populate an element with a `data-name="deleteRow"` attribute in a  `<td>` in your table's template.
+The data has been altered (and the untouched data has conveniently been cached in `_cachedData`) and is ready for the actual table. In this case, we've added some strings or HTML to the data, and introduced a new data property,`deleteRow`. This new property would populate an element with a `data-name="deleteRow"` attribute in the table's template.
 
-
-How about more? Take a look at `Table`'s beautiful child, [RenderTable](../wiki/RenderTable) - a table that can rebuild itself without wiping the DOM, meaning no page popping or jumping.
+How about more? Take a look at `Table`'s child classes, [RenderTable](https://github.com/Voliware/Template/wiki/RenderTable) - a table that can rebuild itself without wiping the DOM, and [ControlTable](https://github.com/Voliware/Template/wiki/ControlTable) - a table that extends `RenderTable` and provides some default table action buttons (delete/view/update)/
