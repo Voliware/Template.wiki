@@ -1,13 +1,15 @@
 #Template It
 
-You need to create HTML on-the-fly for your dynamic web application, such as a user in a list of online users. How do you do it?  Using classes and ES6, `Template` makes this easy:
+You need to create HTML on-the-fly for your dynamic web application, such as a user in a list of online users. `Template` makes this easy:
 
-Declare a new class called `User` that extends the `Template` class. This is a powerful class at the heart of all DOM related classes. `Template` wants you to extend classes and override methods.
+Declare a new class called `User` that extends the `Template` class. `Template` is designed as a base class to extend from.
 
 ```js
 class User extends Template {
+
     constructor(){
         var defaults = {
+            // provide an HTML string or jQuery object
             template : $('#userTemplate'),
             // define the structure with any CSS classes
             struct : {
@@ -20,20 +22,27 @@ class User extends Template {
         super(defaults);
         return this;
     }
+
     // add some cool methods of your own
     setName(name){ 
        // all struct options are properties of the class
        this.$name.html(name);
        return this;
     }
+
     setUserOnline(state = true){
        this.$status.toggleClass('online', state);
        return this;
     }
 }
 ```
+### Template option
+The `template` option can be a `jQuery` object or a string of HTML. From this, `Template` will deconstruct the HTML into individual class properties, as defined in the `struct` option.
 
-Set the template using a `jQuery` object or a string of HTML. Define the HTML `struct` of the `Template`, most importantly the `$wrapper`, the parent container of the HTML element. All `jQuery` functions are attached to the `Template` class as if it were a `jQuery` object, while still returning the class itself. Each `jQuery` function call is actually applied to the `$wrapper` property, however. So, yes, you can do this:
+### Struct option
+The `struct` option defines the HTML elements of the `template` specified by any CSS class. All properties in the `struct` option become actual class properties. In the above example, `$name` will become the element(s) with a `user-name` class in the template. The only `struct` option that _must_ be defined is the `$wrapper`, which is the container, or highest level HTML element of the template.
+
+All `jQuery` functions are attached to every `Template` class, and are always applied to the `$wrapper` element. However, the `Template` class itself is always returned, allowing chaining like this:
 
 ```js
 var user = new User()
@@ -43,33 +52,9 @@ var user = new User()
    .fadeIn();
 ```
 
-How about populating the data? You can write your own methods, as seen above, or use the included `$Util`'s convenient `jQuery` extension, `$.fn.populate` and `$.fn.populateChildren`, found in the [$Util](https://github.com/Voliware/WebUtil/wiki/$Util) class. 
-
-```js
-var userData = {
-    name : "Buddy",
-    status : 1,
-    activate : 0
-};
-var user = new User();
-user.populateChildren(userData);
-```
-
-The result, as raw HTML, is:
-
-```html
-<div class="user">
-   Name : <span class="user-name" data-name="name">Buddy</span>
-   Status : <span class="user-status" data-name="status">1</span>
-   <button name="activate" disabled>Activate</button>
-</div>;
-```
-
-The elements have been populated according to the `name` and `data-name` attributes, which were written into the template itself.
-
 #Manage This
 
-What about managing this list of users? A generic object manager exists in the `Util` library, and has been extended as `TemplateManager` in the `Template` library. `TemplateManager` can take an object of data objects (like a collection of the `userData` objects above) in its `build` method. _Not only_ will it build all the users out of that data, but subsequent `build`s _update_ those users without ever destroying the DOM! This is because `TemplateManager` uses  `$.fn.populate` to update each of its managed `Template`'s HTML.
+What about managing this list of users? A generic object manager exists in the `Util` library, and has been extended as `TemplateManager` in the `Template` library. `TemplateManager` can take an object of data objects (like a collection of the `userData` objects below) in its `build` method. _Not only_ will it build all the users out of that data, but subsequent `build`s _update_ those users without ever destroying the DOM! This is because `TemplateManager` uses  `$.fn.populate` from the base [$Util library](https://github.com/Voliware/WebUtil) to update each of its managed `Template`'s HTML.
 
 Create a `TemplateManager`
 
@@ -93,7 +78,7 @@ var serverData = {
         name : "James",
         status : 2
         active : 1
-    },.....
+    }
 }
 userManager.build(serverData);
 ```
@@ -115,12 +100,15 @@ Bask in your glorious hard work
 </div>
 ```
 
+[Read more](https://github.com/Voliware/WebUtil/wiki/$Util) about how `$.fn.populate` and `$.fn.populateChildren` can populate any HTML element with a `name` or `data-name` attribute.
+
 #Premade Templates
 Here are some premade `Template`s for you to use out-of-the-box. 
 
 1. [Table](https://github.com/Voliware/Template/wiki/Table)
 2. [RenderTable](https://github.com/Voliware/Template/wiki/RenderTable)
-3. [Form](https://github.com/Voliware/Template/wiki/Form)
-4. [Wizard](https://github.com/Voliware/Template/wiki/Wizard)
-5. [Feedback](https://github.com/Voliware/Template/wiki/Feedback)
-6. [Bootstrap](https://github.com/Voliware/Template/wiki/Bootstrap)
+3. [ControlTable](https://github.com/Voliware/Template/wiki/ControlTable)
+4. [Form](https://github.com/Voliware/Template/wiki/Form)
+5. [Wizard](https://github.com/Voliware/Template/wiki/Wizard)
+6. [Feedback](https://github.com/Voliware/Template/wiki/Feedback)
+7. [Bootstrap](https://github.com/Voliware/Template/wiki/Bootstrap)
