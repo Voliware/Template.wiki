@@ -104,12 +104,15 @@ class ReportTable extends ControlTable {
      // add the button to incoming data
      // as if it was part of the data
      _processRow(data){
+        data = super._processRow(data);
         this._addReportButton(data);
+        return data;
      }
 
     // this follows the same approach as the other buttons
     _addReportButton(data){
         data.reportButton = this._createReportButton(data);
+        return this;
     }
 
     _createReportButton(data){
