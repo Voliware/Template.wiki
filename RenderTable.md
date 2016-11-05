@@ -1,4 +1,4 @@
-# May as well call it MagicTable
+# May as Well Call it MagicTable
 We've seen how easy it is to template and generate tables using [Table](../wiki/Table). `RenderTable` does everything `Table` does, but when it re-builds `<table>`s with fresh data, it doesn't `empty` the `<tbody>`. This means that users staring at a table that updates itself every 5 seconds won't have their page jumping around. It also means that interactive elements, like a `bootstrap switch`, or a basic `<button>`, won't show elasticity or seem to be broken during DOM redraws. 
 
 Here is our template, sitting in an HTML file
