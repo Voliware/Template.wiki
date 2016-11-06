@@ -40,7 +40,17 @@ class User extends Template {
 The `template` option can be a `jQuery` object or a string of HTML. From this, `Template` will deconstruct the HTML into individual class properties, as defined in the `struct` option.
 
 ### Struct option
-The `struct` option defines the HTML elements of the `template` specified by any CSS class. All properties in the `struct` option become actual class properties. In the above example, `$name` will become the element(s) with a `user-name` class in the template. The only `struct` option that _must_ be defined is the `$wrapper`, which is the container, or highest level HTML element of the template.
+The `struct` option defines the HTML elements of the `template` specified by any CSS class. All properties in the `struct` option become actual class properties. In the above example, `$name` will become the element(s) with a `user-name` class in the template:
+
+```js
+// after construction
+user.$name.hmtl("New User");
+// or inside the class
+this.$name.html("New User");
+```
+
+
+The only `struct` option that _must_ be defined is the `$wrapper`, which is the container, or highest level HTML element of the template.
 
 All `jQuery` functions are attached to every `Template` class, and are always applied to the `$wrapper` element. However, the `Template` class itself is always returned, allowing chaining like this:
 
