@@ -44,7 +44,7 @@ The `struct` option defines the HTML elements of the `template` specified by any
 
 ```js
 // after construction
-user.$name.hmtl("New User");
+user.$name.html("New User");
 // or inside the class
 this.$name.html("New User");
 ```
