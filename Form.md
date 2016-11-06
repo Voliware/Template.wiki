@@ -53,7 +53,7 @@ Due to `jQuery` already containing a `serialize` method, `Form`s are serialized 
 ## FormSerializerData
 `FormSerializerData` is a simple object whose `data` property contains the values of form inputs once set. After this, three methods provide alternative ways to output the serialized data.
 
-* `toString` - converts the serialized data into a string
+* `toString` - default mode; converts the serialized data into a string
 
 ### Example
 ```js
@@ -90,7 +90,7 @@ var data = new FormSerializerData({
 var sData = data.toOrderedString; // userName=User2&age=22
 ```
 ---
-* `toObject` - default way to send serialized data to the backend; outputs the data into simple objects
+* `toObject` - outputs the data into simple objects
 ```js
 
 var data = new FormSerializerData({
