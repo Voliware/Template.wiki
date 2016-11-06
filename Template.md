@@ -54,7 +54,7 @@ var user = new User()
 
 #Manage This
 
-What about managing this list of users? A generic object manager exists in the `Util` library, and has been extended as `TemplateManager` in the `Template` library. `TemplateManager` can take an object of data objects (like a collection of the `userData` objects below) in its `build` method. _Not only_ will it build all the users out of that data, but subsequent `build`s _update_ those users without ever destroying the DOM! This is because `TemplateManager` uses  `$.fn.populate` from the base [$Util library](https://github.com/Voliware/WebUtil) to update each of its managed `Template`'s HTML.
+What about managing this list of users? A generic object manager exists in the `Util` library, and has been extended as `TemplateManager` in the `Template` library. `TemplateManager` can take a collection of data objects (like a collection of the `serverData ` objects below) in its `build` method. _Not only_ will it build all the users out of that data, but subsequent `build`s _update_ those users without ever destroying the DOM! This is because `TemplateManager` uses  `$.fn.populate` from the base [$Util library](https://github.com/Voliware/WebUtil) to update each of its managed `Template`'s HTML.
 
 Create a `TemplateManager`
 
