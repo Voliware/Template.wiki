@@ -130,4 +130,4 @@ _processRow(data){
 ```
 The data has been altered (and the untouched data has conveniently been cached in `_cachedData`) and is ready for the actual table. In this case, we've added some strings or HTML to the data, and introduced a new data property,`deleteRow`. This new property would populate an element with a `data-name="deleteRow"` attribute in the table's template.
 
-How about more? Take a look at `Table`'s child classes, [RenderTable](https://github.com/Voliware/Template/wiki/RenderTable) - a table that can rebuild itself without wiping the DOM, and [ControlTable](https://github.com/Voliware/Template/wiki/ControlTable) - a table that extends `RenderTable` and provides some default table action buttons (delete/view/update)/
+How about more? Take a look at `Table`'s child classes, [RenderTable](https://github.com/Voliware/Template/wiki/RenderTable) - a table that can rebuild itself without wiping the DOM, and [ControlTable](https://github.com/Voliware/Template/wiki/ControlTable) - a table that extends `RenderTable` and provides some default table action buttons (delete/view/update)
