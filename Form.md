@@ -11,7 +11,7 @@ var form = new Form({
 	// how to serialize checkboxes (default)
 	checkboxMode: FormSerializer.checkboxMode.number,
 	// how to serialize form data (default)
-	serializeMode : FormSerializer.serializeMode.toObject,
+	serializeMode : FormSerializer.serializeMode.toString,
 	// the URL to POST to
 	submitUrl : '/user/data/',
 	validator : Form.validators.formValidation,
