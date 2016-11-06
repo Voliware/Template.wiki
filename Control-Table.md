@@ -9,9 +9,7 @@ _This wiki does not allow buttons, so they are replaced with links_
         <th>Player</th>
         <th>Goals</th>
         <th>Assists</th>
-        <th></th>
-        <th></th>
-        <th></th>
+        <th colspan="3"></th>
     </tr>
 </thead>
 <tbody>
@@ -140,9 +138,7 @@ var reportTable = new ReportTable({
         <th>Document</th>
         <th>Words</th>
         <th>Grade</th>
-        <th></th>
-        <th></th>
-        <th></th>
+        <th colspan="3"></th>
     </tr>
 </thead>
 <tbody>
