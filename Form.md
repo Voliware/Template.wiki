@@ -41,7 +41,7 @@ var serverData = {
 };
 // all form inputs will be populated by associating 
 // the input [name] attributes with serverData key names
-form.populate(serverData);
+form.populateForm(serverData);
 ```
 
 # Serializer
