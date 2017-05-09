@@ -1,4 +1,4 @@
-#Template It
+# Template It
 
 You need to create HTML on-the-fly for your dynamic web application, such as a user in a list of online users. `Template` makes this easy:
 
