@@ -62,7 +62,7 @@ var user = new User()
    .fadeIn();
 ```
 
-#Manage This
+# Manage This
 
 What about managing this list of users? A generic object manager exists in the `Util` library, and has been extended as `TemplateManager` in the `Template` library. `TemplateManager` can take a collection of data objects (like a collection of the `serverData ` objects below) in its `build` method. _Not only_ will it build all the users out of that data, but subsequent `build`s _update_ those users without ever destroying the DOM! This is because `TemplateManager` uses  `$.fn.populate` from the base [$Util library](https://github.com/Voliware/WebUtil) to update each of its managed `Template`'s HTML.
 
@@ -112,7 +112,7 @@ Bask in your glorious hard work
 
 [Read more](https://github.com/Voliware/WebUtil/wiki/$Util) about how `$.fn.populate` and `$.fn.populateChildren` can populate any HTML element with a `name` or `data-name` attribute.
 
-#Premade Templates
+# Premade Templates
 Here are some premade `Template`s for you to use out-of-the-box. 
 
 1. [Table](https://github.com/Voliware/Template/wiki/Table)
